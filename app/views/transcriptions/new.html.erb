@@ -1,0 +1,30 @@
+<div data-controller="voice-transcription" data-voice-transcription-url-value="<%= transcriptions_path %>">
+  <div class="controls" data-voice-transcription-target="controls">
+    <button class="btn btn-primary" data-action="click->voice-transcription#startRecording" data-voice-transcription-target="startBtn">
+      <i class="fas fa-microphone"></i> Start Listening
+    </button>
+    <button class="btn btn-danger" data-action="click->voice-transcription#stopRecording" data-voice-transcription-target="stopBtn" style="display: none;">
+      <i class="fas fa-stop"></i> Stop Listening
+    </button>
+  </div>
+  
+  <div class="status" data-voice-transcription-target="status" style="display: none;"></div>
+  
+  <div class="transcription-box" data-voice-transcription-target="liveTranscription">
+    <p><em>Click "Start Listening" to begin real-time transcription...</em></p>
+  </div>
+  
+  <div data-voice-transcription-target="results" style="display: none;">
+    <h3>Final Transcription:</h3>
+    <div class="transcription-box" data-voice-transcription-target="finalTranscription"></div>
+    
+    <h3>Summary:</h3>
+    <div class="summary-box" data-voice-transcription-target="summary">
+      <div class="pulse">Generating summary...</div>
+    </div>
+    
+    <button class="btn btn-primary" data-action="click->voice-transcription#copyTranscription">
+      <i class="fas fa-copy"></i> Copy Transcription
+    </button>
+  </div>
+</div>

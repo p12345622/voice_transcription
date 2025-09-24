@@ -1,0 +1,49 @@
+<div class="mb-4">
+  <%= link_to "← Back to Home", root_path, class: "btn btn-outline-secondary" %>
+  <%= link_to "New Transcription", transcribe_path, class: "btn btn-primary" %>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <h3>Transcription</h3>
+    <div class="transcription-box">
+      <%= simple_format(@transcription.content) %>
+    </div>
+    
+    <% if @transcription.summary.present? %>
+      <h3>Summary</h3>
+      <div class="summary-box">
+        <%= simple_format(@transcription.summary) %>
+      </div>
+    <% end %>
+  </div>
+  
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        <h5>Details</h5>
+      </div>
+      <div class="card-body">
+        <p><strong>Created:</strong> <%= @transcription.created_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+        <p><strong>Status:</strong> <span class="status <%= @transcription.status %>"><%= @transcription.status.humanize %></span></p>
+        <p><strong>Word Count:</strong> <%= @transcription.content.split.size %></p>
+        
+        <button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('<%= j(@transcription.content) %>')">
+          <i class="fas fa-copy"></i> Copy Transcription
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(function() {
+    // Show success feedback
+    event.target.innerHTML = '<i class="fas fa-check"></i> Copied!';
+    setTimeout(() => {
+      event.target.innerHTML = '<i class="fas fa-copy"></i> Copy Transcription';
+    }, 2000);
+  });
+}
+</script>
